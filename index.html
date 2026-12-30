@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6fc">
+  <meta name="description" content="Sundas Ayaz — AI Content Creator, Digital Marketer and Website Developer. Turning Creative Ideas into AI-Powered Experiences.">
+  <title>Sundas Ayaz | AI Content Creator & Digital Marketer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf8fd; --surface: #fff; --soft: #f0ebf8; --ink: #211b2c;
+      --muted: #716b7b; --line: rgba(49,37,67,.12); --purple: #7650bb;
+      --purple-strong: #5b3b97; --lavender: #e8def8; --shadow: 0 22px 65px rgba(58,38,89,.12);
+      --page: 1160px;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #15111d; --surface: #211b2b; --soft: #2b2338; --ink: #f6f1fc;
+      --muted: #b6adbf; --line: rgba(235,222,255,.13); --purple: #b598ee;
+      --purple-strong: #d3bafa; --lavender: #38294f; --shadow: 0 22px 65px rgba(0,0,0,.32);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.65 "DM Sans", sans-serif; transition: background .25s,color .25s; }
+    a { color: inherit; text-decoration: none; }
+    button,input,select,textarea { font: inherit; }
+    button { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(var(--page),calc(100% - 48px)); margin-inline: auto; }
+    .section { padding: 100px 0; }
+    h1,h2,h3 { margin: 0; font-family: "Manrope",sans-serif; letter-spacing: -.045em; }
+    h2 { font-size: clamp(34px,4vw,51px); line-height: 1.12; font-weight: 650; }
+    p { margin: 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--purple); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { width: 20px; height: 1px; background: currentColor; content: ""; }
+    .accent { color: var(--purple); }
+    .button { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 21px; border: 1px solid transparent; border-radius: 999px; background: var(--purple); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; transition: transform .2s,background .2s,box-shadow .2s; }
+    .button:hover { transform: translateY(-2px); background: var(--purple-strong); box-shadow: 0 9px 22px rgba(111,75,174,.22); }
+    .button-outline { border-color: var(--line); background: transparent; color: var(--ink); }
+    .button-outline:hover { border-color: var(--purple); background: var(--surface); color: var(--purple); box-shadow: none; }
+    .button svg,.icon-button svg { width: 17px; height: 17px; }
+    .icon-button { width: 42px; height: 42px; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); cursor: pointer; transition: .2s; }
+    .icon-button:hover { border-color: var(--purple); color: var(--purple); transform: translateY(-1px); }
+    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter: blur(18px); }
+    .nav-wrap { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 16px "Manrope",sans-serif; letter-spacing: -.05em; white-space: nowrap; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px; background: var(--purple); color: #fff; font: 800 15px "Manrope",sans-serif; }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a { color: var(--muted); font-size: 12px; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover,.nav-links a.active { color: var(--purple); }
+    .nav-links a[href="#skills"] { padding: 8px 12px; border: 1px solid color-mix(in srgb,var(--purple) 25%,var(--line)); border-radius: 999px; background: var(--lavender); color: var(--purple-strong); font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-contact { min-height: 41px; padding-inline: 17px; font-size: 12px; }
+    .menu-toggle { display: none; }
+    .hero { position: relative; overflow: hidden; padding: 70px 0 80px; }
+    .hero::before { position: absolute; z-index: -1; width: 600px; height: 600px; top: -260px; right: -200px; border-radius: 50%; background: radial-gradient(circle,rgba(174,138,225,.24),transparent 68%); content: ""; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .85fr; align-items: center; gap: 60px; }
+    .hero-copy { padding: 20px 0; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 25px; color: var(--muted); font-size: 11px; font-weight: 600; }
+    .availability::before { width: 7px; height: 7px; border-radius: 50%; background: #64bb8b; box-shadow: 0 0 0 4px rgba(100,187,139,.14); content: ""; }
+    .hero h1 { margin: 0 0 11px; font-size: clamp(42px,5.5vw,64px); line-height: 1.05; font-weight: 650; }
+    .hero-title { margin-bottom: 20px; color: var(--purple); font: 700 clamp(13px,1.5vw,16px) "Manrope",sans-serif; }
+    .hero-copy > p { max-width: 490px; margin-bottom: 28px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 32px; color: var(--muted); font-size: 11px; }
+    .note-star { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--lavender); color: var(--purple); }
+    .hero-art { position: relative; width: 100%; aspect-ratio: 16 / 9; align-self: center; }
+    .hero-image { position: absolute; inset: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg,#c8b1e6,#77599c); box-shadow: var(--shadow); }
+    .hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .intro-strip { padding: 23px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .intro-row { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .intro-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .intro-tags { display: flex; flex-wrap: wrap; justify-content: space-between; flex: 1; max-width: 760px; gap: 12px 22px; color: var(--muted); }
+    .intro-tags span { font: 700 13px "Manrope",sans-serif; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 78px; }
+    .about-photo { position: relative; aspect-ratio: 1.5; overflow: hidden; border-radius: 22px; background: linear-gradient(145deg,#d9c6eb,#9672b5); }
+    .about-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+    .about-copy h2 { margin: 14px 0 18px; }
+    .about-copy p { max-width: 555px; margin-bottom: 13px; color: var(--muted); }
+    .about-actions { margin-top: 22px; }
+    .skills-section { background: var(--soft); }
+    .section-heading { max-width: 650px; margin-bottom: 40px; }
+    .section-heading h2 { margin: 14px 0 15px; }
+    .section-heading p { max-width: 550px; color: var(--muted); font-size: 15px; }
+    .skills-section .section-heading .eyebrow { font-size: 14px; letter-spacing: .12em; }
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .skill-card { padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 8px 26px rgba(58,38,89,.06); }
+    .skill-card h3 { margin: 0 0 18px; color: var(--ink); font-size: 18px; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-pill { padding: 10px 14px; border: 1px solid color-mix(in srgb,var(--purple) 25%,var(--line)); border-radius: 999px; background: var(--lavender); color: var(--purple-strong); font-size: 12px; font-weight: 700; }
+    .services-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 37px; }
+    .services-head .section-heading { margin: 0; }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+    .service-card { min-height: 223px; padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); transition: transform .22s,border-color .22s,box-shadow .22s; }
+    .service-card:hover { transform: translateY(-5px); border-color: rgba(118,80,187,.36); box-shadow: var(--shadow); }
+    .service-icon { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 23px; border-radius: 13px; background: var(--lavender); color: var(--purple); }
+    .service-icon svg { width: 21px; height: 21px; }
+    .service-card h3 { margin-bottom: 9px; font-size: 16px; }
+    .service-card p { color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .service-wide { grid-column: span 2; min-height: 180px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px; }
+    .service-wide .service-icon { margin-bottom: 16px; }
+    .service-count { align-self: start; color: var(--purple); font: 600 11px "Manrope",sans-serif; }
+    .portfolio-section { overflow: hidden; }
+    .portfolio-top { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 32px; }
+    .portfolio-top .section-heading { margin: 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-button { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; transition: .2s; }
+    .filter-button:hover,.filter-button[aria-pressed="true"] { border-color: var(--purple); background: var(--purple); color: #fff; }
+    .project-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 21px; }
+    .project-card { min-width: 0; }
+    .project-card[hidden] { display: none; }
+    .project-visual { position: relative; display: block; width: 100%; aspect-ratio: 1.08; overflow: hidden; padding: 0; border: 0; border-radius: 17px; background: var(--soft); text-align: left; cursor: pointer; }
+    .project-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .project-visual:hover img { transform: scale(1.055); }
+    .project-visual::after { position: absolute; inset: 40% 0 0; background: linear-gradient(transparent,rgba(22,12,34,.5)); content: ""; opacity: 0; transition: opacity .25s; }
+    .project-visual:hover::after { opacity: 1; }
+    .project-tag { position: absolute; z-index: 1; top: 13px; left: 13px; padding: 7px 10px; border-radius: 999px; background: rgba(255,255,255,.9); color: #46355f; font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .project-open { position: absolute; z-index: 2; right: 13px; bottom: 13px; width: 39px; height: 39px; display: grid; place-items: center; border-radius: 50%; background: white; color: #39254e; opacity: 0; transform: translateY(6px); transition: .2s; }
+    .project-visual:hover .project-open,.project-visual:focus-visible .project-open { opacity: 1; transform: none; }
+    .project-open svg { width: 17px; }
+    .play-indicator { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; pointer-events: none; }
+    .play-indicator span { width: 58px; height: 58px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(30,20,43,.23); color: #fff; backdrop-filter: blur(5px); }
+    .play-indicator svg { width: 18px; margin-left: 3px; }
+    .project-meta { display: flex; justify-content: space-between; gap: 12px; padding: 14px 2px 0; }
+    .project-meta h3 { margin-bottom: 3px; font-size: 15px; }
+    .project-meta p { color: var(--muted); font-size: 11px; }
+    .project-arrow { color: var(--purple); font-size: 19px; }
+    .process-band { padding: 28px 0; background: var(--purple); color: #fff; }
+    .process-row { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .process-row > p { max-width: 240px; font: 700 14px "Manrope",sans-serif; }
+    .process-step { display: flex; align-items: center; gap: 11px; }
+    .process-step b { width: 33px; height: 33px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; font-size: 11px; }
+    .process-step span { font-size: 11px; font-weight: 600; }
+    .skills-ticker { overflow: hidden; padding: 17px 0; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .ticker-track { display: flex; width: max-content; animation: skills-scroll 38s linear infinite; }
+    .skills-ticker:hover .ticker-track { animation-play-state: paused; }
+    .ticker-group { display: flex; flex: 0 0 auto; align-items: center; gap: 11px; padding: 0 11px; white-space: nowrap; }
+    .ticker-group span { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--purple-strong); font: 700 11px "Manrope",sans-serif; }
+    @keyframes skills-scroll { to { transform: translateX(-50%); } }
+    .contact-section { position: relative; overflow: hidden; }
+    .contact-section::after { position: absolute; z-index: -1; right: -180px; bottom: -240px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle,rgba(174,138,225,.2),transparent 70%); content: ""; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 80px; }
+    .contact-copy h2 { margin: 14px 0 17px; }
+    .contact-copy > p { max-width: 410px; color: var(--muted); }
+    .whatsapp-link { display: flex; align-items: center; gap: 12px; margin-top: 28px; font-size: 12px; font-weight: 700; }
+    .whatsapp-link .service-icon { width: 41px; height: 41px; margin: 0; }
+    .whatsapp-link small { display: block; color: var(--muted); font-size: 10px; font-weight: 400; }
+    .contact-card { padding: 29px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+    .contact-card h3 { margin-bottom: 5px; font-size: 22px; }
+    .contact-card > p { margin-bottom: 20px; color: var(--muted); font-size: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { display: grid; gap: 7px; margin-bottom: 14px; }
+    .field label { font-size: 10px; font-weight: 700; }
+    .field input,.field select,.field textarea { width: 100%; min-height: 45px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: var(--bg); color: var(--ink); font-size: 12px; transition: border-color .2s,box-shadow .2s; }
+    .field textarea { min-height: 108px; resize: vertical; }
+    .field input:focus,.field select:focus,.field textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(118,80,187,.12); }
+    .field input::placeholder,.field textarea::placeholder { color: var(--muted); opacity: .75; }
+    .contact-card .button { width: 100%; }
+    .form-note { min-height: 20px; margin-top: 10px; color: var(--muted); font-size: 10px; text-align: center; }
+    .site-footer { padding: 22px 0; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-row p { color: var(--muted); font-size: 10px; }
+    .footer-links { display: flex; gap: 9px; }
+    .footer-links a { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); transition: .2s; }
+    .footer-links a:hover { border-color: var(--purple); color: var(--purple); }
+    .footer-links svg { width: 15px; height: 15px; }
+    .project-dialog { width: min(660px,calc(100% - 32px)); max-height: 88vh; padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+    .project-dialog::backdrop { background: rgba(20,12,31,.68); backdrop-filter: blur(5px); }
+    .dialog-image { position: relative; height: 300px; background: var(--soft); }
+    .dialog-image img { width: 100%; height: 100%; object-fit: cover; }
+    .dialog-image video { width: 100%; height: 100%; object-fit: contain; background: #100d16; }
+    .dialog-close { position: absolute; top: 13px; right: 13px; border: 0; background: rgba(255,255,255,.92); color: #271a38; }
+    .dialog-content { padding: 24px; }
+    .dialog-content h3 { margin: 8px 0; font-size: 25px; }
+    .dialog-content p { color: var(--muted); font-size: 13px; }
+    .dialog-actions { margin-top: 18px; }
+    .reveal { opacity: 0; transform: translateY(17px); transition: opacity .65s,transform .65s; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media(max-width:920px) {
+      .nav-links { gap: 16px; }
+      .hero-grid { gap: 28px; }
+      .about-grid,.contact-grid { gap: 42px; }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .service-wide { grid-column: span 2; }
+    }
+    @media(max-width:700px) {
+      .container { width: min(var(--page),calc(100% - 36px)); }
+      .section { padding: 73px 0; }
+      .nav-wrap { height: 67px; }
+      .menu-toggle { display: inline-grid; }
+      .nav-contact { display: none; }
+      .nav-links { position: absolute; top: 67px; left: 0; right: 0; display: none; align-items: stretch; padding: 10px 19px 17px; border-bottom: 1px solid var(--line); background: var(--bg); }
+      .nav-links.is-open { display: flex; flex-direction: column; gap: 0; }
+      .nav-links a { padding: 11px 3px; border-bottom: 1px solid var(--line); }
+      .nav-links a:last-child { border: 0; }
+      .nav-links a[href="#skills"] { width: fit-content; margin: 4px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb,var(--purple) 25%,var(--line)); border-radius: 999px; background: var(--lavender); color: var(--purple-strong); }
+      .hero { padding: 45px 0 52px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero-copy { padding: 0; }
+      .hero h1 { font-size: clamp(40px,10vw,52px); }
+      .hero-copy > p { font-size: 14px; }
+      .hero-art { width: min(100%,520px); margin-inline: auto; }
+      .intro-row { align-items: start; flex-direction: column; }
+      .intro-tags { width: 100%; justify-content: flex-start; gap: 10px 21px; }
+      .intro-tags span { font-size: 12px; }
+      .about-grid,.contact-grid { grid-template-columns: 1fr; gap: 34px; }
+      .about-photo { aspect-ratio: 1.35; }
+      .skills-layout { grid-template-columns: 1fr; }
+      .services-head,.portfolio-top { align-items: start; flex-direction: column; }
+      .services-grid { gap: 12px; }
+      .service-card { min-height: 210px; padding: 21px; }
+      .service-wide { min-height: 180px; }
+      .project-grid { grid-template-columns: repeat(2,1fr); gap: 21px 13px; }
+      .project-visual { aspect-ratio: .95; border-radius: 14px; }
+      .project-meta h3 { font-size: 13px; }
+      .project-open { opacity: 1; transform: none; }
+      .process-row { flex-wrap: wrap; justify-content: flex-start; gap: 17px 24px; }
+      .process-row > p { width: 100%; max-width: none; }
+      .process-step { flex: 1 1 38%; }
+    }
+    @media(max-width:440px) {
+      .container { width: calc(100% - 30px); }
+      .brand { font-size: 14px; }
+      .nav-actions { gap: 7px; }
+      .icon-button { width: 39px; height: 39px; }
+      .hero-buttons .button { flex: 1 1 auto; padding-inline: 14px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card,.service-wide { min-height: 0; grid-column: auto; }
+      .service-wide { grid-template-columns: 1fr auto; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-visual { aspect-ratio: 1.12; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .contact-card { padding: 22px 18px; }
+      .footer-row { align-items: start; flex-direction: column; }
+      .dialog-image { height: 220px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      .ticker-track { width: 100%; animation: none; }
+      .ticker-group { width: 100%; flex-wrap: wrap; justify-content: center; white-space: normal; }
+      .ticker-group + .ticker-group { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Sundas Ayaz, home"><span class="brand-mark">SA</span> Sundas Ayaz</a>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About Me</a><a href="#skills">My Skills</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>
+        </button>
+        <a class="button nav-contact" href="#contact">Hire me <span aria-hidden="true">↗</span></a>
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="availability">Independent creative · Open to opportunities</span>
+          <h1>Sundas<br><span class="accent">Ayaz.</span></h1>
+          <div class="hero-title">AI Content Creator <span aria-hidden="true">|</span> Digital Marketer <span aria-hidden="true">|</span> Website Developer</div>
+          <p>Turning Creative Ideas into AI-Powered Experiences. I blend creative storytelling, smart AI workflows and thoughtful design to help brands show up with confidence.</p>
+          <div class="hero-buttons">
+            <a class="button" href="#portfolio">Explore My Work <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#contact">Hire Me</a>
+          </div>
+          <div class="hero-note"><span class="note-star" aria-hidden="true">✦</span><span>Creative thinking, strategy and technology — working together.</span></div>
+        </div>
+        <div class="hero-art reveal" aria-label="AI content creation and digital marketing workspace artwork">
+          <div class="hero-image"><img src="assets/hero-sundas-workspace.png" alt="Illustrated creative workspace for AI content creation and digital marketing" fetchpriority="high"></div>
+        </div>
+      </div>
+    </section>
+    <section class="skills-ticker" aria-label="Digital and AI skills">
+      <p class="visually-hidden">Skills: AI image generation, AI video creation, digital marketing, website design and development, AI content creation, and prompt engineering.</p>
+      <div class="ticker-track" aria-hidden="true">
+        <div class="ticker-group"><span>AI Image Generation</span><span>AI Video Creation</span><span>Digital Marketing</span><span>Website Design & Development</span><span>AI Content Creation</span><span>Prompt Engineering</span></div>
+        <div class="ticker-group"><span>AI Image Generation</span><span>AI Video Creation</span><span>Digital Marketing</span><span>Website Design & Development</span><span>AI Content Creation</span><span>Prompt Engineering</span></div>
+      </div>
+    </section>
+
+    <div class="intro-strip" aria-label="Areas of expertise">
+      <div class="container intro-row"><span class="intro-label">Creative, digital & AI</span><div class="intro-tags"><span>Visual storytelling</span><span>Digital-first brands</span><span>AI-powered content</span><span>Thoughtful websites</span></div></div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="assets/about-ai-imagination.png" alt="AI and imagination illustrated through a creative robot, glowing brain, book and rocket" loading="lazy">
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">About me</span>
+          <h2>Creative by nature.<br><span class="accent">Curious by design.</span></h2>
+          <p>I’m Sundas Ayaz — an AI content creator, digital marketer and website developer passionate about bringing ideas to life. I combine the possibilities of AI with thoughtful creative direction to make content and digital experiences that feel distinctive and purposeful.</p>
+          <p>From a first concept to the finishing details, my approach is collaborative, considered and focused on what your brand actually needs.</p>
+          <div class="about-actions"><a class="button button-outline" href="#skills">Discover my skills <span aria-hidden="true">↓</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">My skills</span>
+          <p>Creative, technical and marketing skills come together to take your idea from an early spark to a polished digital experience.</p>
+        </div>
+        <div class="skills-layout">
+          <article class="skill-card reveal"><h3>AI & creative production</h3><div class="skill-pills"><span class="skill-pill">AI image generation</span><span class="skill-pill">AI video creation</span><span class="skill-pill">Prompt engineering</span><span class="skill-pill">AI content workflows</span><span class="skill-pill">Creative direction</span><span class="skill-pill">Visual storytelling</span></div></article>
+          <article class="skill-card reveal"><h3>Digital & marketing</h3><div class="skill-pills"><span class="skill-pill">Website design</span><span class="skill-pill">Website development</span><span class="skill-pill">Digital marketing</span><span class="skill-pill">Content strategy</span><span class="skill-pill">Brand communication</span><span class="skill-pill">Responsive design</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="services-head">
+          <div class="section-heading reveal"><span class="eyebrow">What I do</span><h2>Ideas deserve<br><span class="accent">great execution.</span></h2><p>Creative support to help your business stand out, tell its story and grow online.</p></div>
+          <a class="button button-outline reveal" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div><h3>AI image generation</h3><p>Original, art-directed visuals for campaigns, concepts, social and ideas worth seeing.</p></article>
+          <article class="service-card reveal"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></div><h3>AI video creation</h3><p>Engaging motion concepts and short-form videos for stories that deserve to move.</p></article>
+          <article class="service-card reveal"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div><h3>Website design & development</h3><p>Responsive, user-friendly websites that bring your brand online with clarity and character.</p></article>
+          <article class="service-card reveal"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m9-9H3"/><circle cx="12" cy="12" r="9"/></svg></div><h3>AI content creation</h3><p>On-brand content shaped around your voice, audience and digital goals.</p></article>
+          <article class="service-card service-wide reveal"><div><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="m9 8 2 2-2 2m4 0h3"/></svg></div><h3>Professional AI prompt engineering</h3><p>Purpose-built text, image and video prompts to help you get more from today’s AI tools.</p></div><span class="service-count">05 / 05</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio-section" id="portfolio">
+      <div class="container">
+        <div class="portfolio-top">
+          <div class="section-heading reveal"><span class="eyebrow">Selected concepts</span><h2>Work that starts<br>with <span class="accent">imagination.</span></h2><p>Explore a few creative directions across AI visuals, video and website design.</p></div>
+          <div class="filters reveal" role="group" aria-label="Filter portfolio projects">
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All work</button><button class="filter-button" type="button" data-filter="image" aria-pressed="false">AI images</button><button class="filter-button" type="button" data-filter="video" aria-pressed="false">AI videos</button><button class="filter-button" type="button" data-filter="web" aria-pressed="false">Websites</button>
+          </div>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal" data-category="image" data-title="The Orchid Edit" data-description="A dreamlike beauty campaign concept exploring sculptural florals, soft-focus light and a modern botanical palette." data-image="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1300&q=85">
+            <button class="project-visual" type="button" aria-label="View The Orchid Edit project"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80" alt="Pastel floral arrangement for a botanical campaign concept" loading="lazy"><span class="project-tag">AI imagery · Concept</span><span class="project-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+            <div class="project-meta"><div><h3>The Orchid Edit</h3><p>Visual direction · Image concept</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </article>
+          <article class="project-card reveal" data-category="image" data-title="Sarevia — Elegance in Every Moment" data-description="A cinematic luxury-watch campaign visual for Sarevia, pairing gold details with a dramatic dark backdrop." data-image="assets/sarevia-watch-campaign.jpg">
+            <button class="project-visual" type="button" aria-label="View Sarevia watch campaign image"><img src="assets/sarevia-watch-campaign.jpg" alt="Sarevia luxury watch campaign with a gold-lit black backdrop" loading="lazy"><span class="project-tag">AI imagery · Campaign</span><span class="project-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+            <div class="project-meta"><div><h3>Sarevia</h3><p>Campaign visual · Product imagery</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </article>
+          <article class="project-card reveal" data-category="image" data-title="Sarevia — Jewelry & Beauty" data-description="A coordinated luxury campaign concept for Sarevia, showcasing timepieces, fine jewelry and beauty products in an elegant gold-and-black setting." data-image="assets/sarevia-jewelry-beauty.png">
+            <button class="project-visual" type="button" aria-label="View Sarevia jewelry and beauty campaign"><img src="assets/sarevia-jewelry-beauty.png" alt="Sarevia watch, jewelry and beauty products in a gold-lit display" loading="lazy"><span class="project-tag">AI imagery · Brand concept</span><span class="project-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+            <div class="project-meta"><div><h3>Sarevia — Jewelry & Beauty</h3><p>Brand concept · Product imagery</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </article>
+          <article class="project-card reveal" data-category="image" data-title="Sarevia — Ruby Bracelet" data-description="A luxury jewelry product concept for Sarevia, featuring a diamond-accented bracelet with a ruby center stone in warm golden light." data-image="assets/sarevia-ruby-bracelet.jpg">
+            <button class="project-visual" type="button" aria-label="View Sarevia ruby bracelet campaign"><img src="assets/sarevia-ruby-bracelet.jpg" alt="Sarevia diamond-accented bracelet with a ruby center stone" loading="lazy"><span class="project-tag">AI imagery · Product campaign</span><span class="project-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+            <div class="project-meta"><div><h3>Sarevia — Ruby Bracelet</h3><p>Product concept · Jewelry campaign</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </article>
+          <article class="project-card reveal" data-category="video" data-title="Soft Focus — motion study" data-description="A short-form motion piece exploring atmosphere, light and visual storytelling." data-image="assets/soft-focus-poster.jpg" data-video-webm="assets/soft-focus-video.webm" data-video-mp4="assets/soft-focus-video.mp4">
+            <button class="project-visual" type="button" aria-label="View Soft Focus motion study"><img src="assets/soft-focus-poster.jpg" alt="Preview frame from the Soft Focus video" loading="lazy"><span class="project-tag">AI video · Motion work</span><span class="play-indicator"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg></span></span><span class="project-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+            <div class="project-meta"><div><h3>Soft Focus</h3><p>Motion direction · Video</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </article>
+          <article class="project-card reveal" data-category="web" data-title="Maison Noire" data-description="A refined e-commerce landing-page concept for an imagined fragrance house, balancing editorial imagery with a clear, elevated shopping experience." data-image="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1300&q=85">
+            <button class="project-visual" type="button" aria-label="View Maison Noire website concept"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80" alt="Minimal glass perfume bottles with elegant lighting" loading="lazy"><span class="project-tag">Web design · Concept</span><span class="project-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+            <div class="project-meta"><div><h3>Maison Noire</h3><p>Website design · Art direction</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </article>
+          <article class="project-card reveal" data-category="image" data-title="A Quiet Ritual" data-description="A wellness-inspired still life concept with tactile materials and soft natural light, made for a calm and considered brand story." data-image="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1300&q=85">
+            <button class="project-visual" type="button" aria-label="View A Quiet Ritual project"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80" alt="Skincare and botanical products in warm natural light" loading="lazy"><span class="project-tag">AI imagery · Concept</span><span class="project-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+            <div class="project-meta"><div><h3>A Quiet Ritual</h3><p>Campaign concept · Visuals</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </article>
+          <article class="project-card reveal" data-category="web" data-title="Sunday Studio" data-description="A bright, welcoming digital home concept for a creative studio, designed around clear navigation, warm storytelling and a strong portfolio." data-image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1300&q=85">
+            <button class="project-visual" type="button" aria-label="View Sunday Studio website concept"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80" alt="Sunlit modern creative studio workspace" loading="lazy"><span class="project-tag">Web design · Concept</span><span class="project-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+            <div class="project-meta"><div><h3>Sunday Studio</h3><p>Website design · Development</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-band" aria-label="How we work"><div class="container process-row"><p>From first thought to finished feeling.</p><div class="process-step"><b>01</b><span>Discover</span></div><div class="process-step"><b>02</b><span>Imagine</span></div><div class="process-step"><b>03</b><span>Create</span></div><div class="process-step"><b>04</b><span>Refine</span></div></div></section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="eyebrow">Contact me</span><h2>Let’s bring your<br><span class="accent">next idea to life.</span></h2>
+          <p>Have a project in mind? Share a few details and let’s explore what we can create together.</p>
+          <a class="whatsapp-link whatsapp-action" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.2 8.2c.4-.8.8-.8 1.1-.8.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4-.1.6.4.8 1.2 1.6 2 2 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.5.3.5.5 0 .4-.2 1.1-.8 1.5-.5.4-1.2.6-2 .4-1-.2-2.3-.8-3.6-2.1-1.4-1.3-2-2.7-2.2-3.7-.2-.7 0-1.4.6-1.8Z"/></svg></span>
+            <span>Chat on WhatsApp<small>Let’s talk about your project</small></span>
+          </a>
+        </div>
+        <form class="contact-card reveal" id="inquiry-form">
+          <h3>Send an inquiry</h3><p>Fill in the details and WhatsApp will open with your message ready to send.</p>
+          <div class="form-row">
+            <div class="field"><label for="visitor-name">Name</label><input id="visitor-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="80" required></div>
+            <div class="field"><label for="visitor-gender">Gender</label><select id="visitor-gender" name="gender" required><option value="" selected disabled>Select an option</option><option>Male</option><option>Female</option></select></div>
+          </div>
+          <div class="field"><label for="visitor-message">Message</label><textarea id="visitor-message" name="message" placeholder="Tell me a little about your project..." maxlength="1200" required></textarea></div>
+          <button class="button" type="submit">Submit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg></button>
+          <p class="form-note" id="form-status" role="status" aria-live="polite">Your details are only included in the WhatsApp message you choose to send.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-row">
+    <a class="brand" href="#home"><span class="brand-mark">SA</span> Sundas Ayaz</a>
+    <p>© <span id="current-year"></span> Sundas Ayaz. Made with imagination.</p>
+    <div class="footer-links"><a class="whatsapp-action" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.2 8.2c.4-.8.8-.8 1.1-.8.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4-.1.6.4.8 1.2 1.6 2 2 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.5.3.5.5 0 .4-.2 1.1-.8 1.5-.5.4-1.2.6-2 .4-1-.2-2.3-.8-3.6-2.1-1.4-1.3-2-2.7-2.2-3.7-.2-.7 0-1.4.6-1.8Z"/></svg></a><a href="#home" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></a></div>
+  </div></footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-image"><img id="dialog-project-image" src="" alt=""><video id="dialog-project-video" controls playsinline preload="auto" hidden aria-label="Soft Focus project video"><source id="dialog-video-webm" type="video/webm"><source id="dialog-video-mp4" type="video/mp4"></video><button class="icon-button dialog-close" id="dialog-close" type="button" aria-label="Close project details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="dialog-content"><span class="eyebrow">Selected concept</span><h3 id="dialog-title"></h3><p id="dialog-description"></p><p id="dialog-video-status" role="status" aria-live="polite" hidden></p><div class="dialog-actions"><a class="button" href="#contact" id="dialog-contact">Discuss a project <span aria-hidden="true">↗</span></a></div></div>
+  </dialog>
+
+  <script>
+    // Configure with international digits only. This value is used to create chat links, not shown as page text.
+    const WHATSAPP_NUMBER = "923125546366";
+    const WHATSAPP_GREETING = "Hello Sundas! I’d love to discuss a project.";
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const dark = theme === "dark";
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      themeIcon.innerHTML = dark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+        : '<path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/>';
+      themeColor.content = dark ? "#15111d" : "#faf8fd";
+      try { localStorage.setItem("sundas-ayaz-theme", theme); } catch (error) { console.warn("Could not save theme preference.", error); }
+    }
+    let initialTheme = "light";
+    try {
+      initialTheme = localStorage.getItem("sundas-ayaz-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (error) { initialTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+    setTheme(initialTheme);
+    themeToggle.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+
+    const nav = document.getElementById("primary-navigation");
+    const menuToggle = document.getElementById("menu-toggle");
+    menuToggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+    }));
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+
+    function whatsappUrl(message) {
+      const number = WHATSAPP_NUMBER.replace(/\D/g, "");
+      return number ? "https://wa.me/" + number + "?text=" + encodeURIComponent(message) : "";
+    }
+    function showWhatsAppNotConfigured() {
+      document.getElementById("form-status").textContent = "WhatsApp chat is not configured yet. Please try again later.";
+    }
+    document.querySelectorAll(".whatsapp-action").forEach(link => {
+      const url = whatsappUrl(WHATSAPP_GREETING);
+      if (url) link.href = url;
+      else link.addEventListener("click", event => { event.preventDefault(); showWhatsAppNotConfigured(); });
+    });
+    document.getElementById("inquiry-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const message = [
+        "Hello Sundas! I’d like to make an inquiry.",
+        "",
+        "Name: " + String(data.get("name")).trim(),
+        "Gender: " + String(data.get("gender")).trim(),
+        "",
+        "Message: " + String(data.get("message")).trim()
+      ].join("\n");
+      const url = whatsappUrl(message);
+      if (!url) { showWhatsAppNotConfigured(); return; }
+      document.getElementById("form-status").textContent = "Redirecting to WhatsApp…";
+      window.location.assign(url);
+    });
+
+    document.querySelectorAll(".filter-button").forEach(button => button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      document.querySelectorAll(".filter-button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      document.querySelectorAll(".project-card").forEach(card => { card.hidden = filter !== "all" && card.dataset.category !== filter; });
+    }));
+    const dialog = document.getElementById("project-dialog");
+    const dialogImage = document.getElementById("dialog-project-image");
+    const dialogVideo = document.getElementById("dialog-project-video");
+    const dialogVideoWebm = document.getElementById("dialog-video-webm");
+    const dialogVideoMp4 = document.getElementById("dialog-video-mp4");
+    const dialogVideoStatus = document.getElementById("dialog-video-status");
+    document.querySelectorAll(".project-card").forEach(card => card.querySelector(".project-visual").addEventListener("click", () => {
+      dialogVideo.pause();
+      dialogVideoWebm.removeAttribute("src");
+      dialogVideoMp4.removeAttribute("src");
+      dialogVideo.hidden = true;
+      dialogVideoStatus.hidden = true;
+      dialogVideoStatus.textContent = "";
+      const hasVideo = Boolean(card.dataset.videoWebm || card.dataset.videoMp4);
+      if (hasVideo) {
+        dialogImage.hidden = true;
+        dialogVideo.poster = card.dataset.image;
+        if (card.dataset.videoWebm) dialogVideoWebm.src = card.dataset.videoWebm;
+        if (card.dataset.videoMp4) dialogVideoMp4.src = card.dataset.videoMp4;
+        dialogVideo.hidden = false;
+      } else {
+        dialogImage.hidden = false;
+        dialogImage.src = card.dataset.image;
+        dialogImage.alt = card.querySelector("img").alt;
+      }
+      document.getElementById("dialog-title").textContent = card.dataset.title;
+      document.getElementById("dialog-description").textContent = card.dataset.description;
+      dialog.showModal();
+      if (hasVideo) {
+        dialogVideo.load();
+        dialogVideo.play().catch(error => {
+          if (error.name === "NotAllowedError") {
+            dialogVideoStatus.textContent = "Autoplay was blocked. Press play on the video to start it.";
+            dialogVideoStatus.hidden = false;
+            return;
+          }
+          if (error.name === "AbortError" && !dialog.open) return;
+          dialogVideoStatus.textContent = "The video could not start. Use the player controls to try again.";
+          dialogVideoStatus.hidden = false;
+          console.error("Could not start the Soft Focus video.", error);
+        });
+      }
+    }));
+    document.getElementById("dialog-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", () => {
+      dialogVideo.pause();
+      dialogVideoWebm.removeAttribute("src");
+      dialogVideoMp4.removeAttribute("src");
+      dialogVideo.removeAttribute("poster");
+      dialogVideo.load();
+      dialogVideo.hidden = true;
+      dialogImage.hidden = false;
+      dialogVideoStatus.hidden = true;
+    });
+    document.getElementById("dialog-contact").addEventListener("click", () => dialog.close());
+
+    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); revealObserver.unobserve(entry.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+    const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) document.querySelectorAll(".nav-links a").forEach(link => link.classList.toggle("active", link.hash === "#" + entry.target.id));
+    }), { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll("main section[id]").forEach(section => sectionObserver.observe(section));
+  </script>
+</body>
+</html>
